@@ -1,0 +1,15 @@
+{
+  "appId": "com.buzzerquiz.app",
+  "appName": "Buzzer Quiz",
+  "webDir": "www",
+  "backgroundColor": "#0a58c2",
+  "server": {
+    "url": "https://a2xmngs6e383.ample.run",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}
