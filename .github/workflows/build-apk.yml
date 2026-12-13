@@ -35,4 +35,11 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
-      - name: Show where
+      - name: Show where the APK is
+        run: find . -name "*.apk" -not -path "./node_modules/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buzzer-quiz-apk
+          path: |
+            android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
