@@ -18,8 +18,10 @@ jobs:
           distribution: temurin
           java-version: 21
       - run: npm ci
-            - name: Ensure Android platform
+      - name: Prepare Android project
         run: |
+          mkdir -p www
+          [ -f www/index.html ] || echo '<!doctype html><title>Buzzer Quiz</title><script>location.replace("https://a2xmngs6e383.ample.run")</script>' > www/index.html
           [ -d android ] || npx cap add android
           grep -q VIBRATE android/app/src/main/AndroidManifest.xml || sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.VIBRATE" />#' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
